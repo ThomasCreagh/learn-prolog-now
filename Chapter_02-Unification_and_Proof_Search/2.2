@@ -1,0 +1,29 @@
+KB:
+house_elf(dobby).
+witch(hermione).
+witch(’McGonagall’).
+witch(rita_skeeter).
+magic(X):-  house_elf(X).
+magic(X):-  wizard(X).
+magic(X):-  witch(X). 
+
+Qs:
+n   ?-  magic(house_elf).
+n   ?-  wizard(harry).
+n   ?-  magic(wizard).
+y   ?-  magic(’McGonagall’).
+y   ?-  magic(Hermione). -> Hermion = dobby;hermione;'McGonagall';rita_skeeter
+
+
+		   house_elf(_1);wizard(_1);witch(_1)
+		   		    |
+				 _ / \ _
+		             _ /  /   \  \ _
+			   /     /     \     \
+			 /      |       |      \
+			|	|	|	|
+	_1 = dobby	[]	|	|	|
+		_1 = hermione	[]	|	|
+			_1 = 'McGonagall[]	|
+				_1 = rita_skeete[]
+
